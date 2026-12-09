@@ -1,0 +1,16 @@
+{
+  "name": "advent2026",
+  "version": "1.0.0",
+  "description": "Dan Solovay's Advent of Code exercises",
+  "license": "ISC",
+  "author": "Dan Solovay",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest",
+    "start": "node index.js"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
