@@ -32,15 +32,6 @@ export function isRotatedSquare(map, top, left, length, tilt) {
 }
 
 export function getRotatedSquareCount(map) {
-    // get dimensions
-    let height = map.length;
-    let width = 0;
-    for (let i = 0; i < map.length; i++) {
-        if (width < map[i].length) {
-            width = map[i].length;
-        }
-    }
-    let maxLength = Math.min(height, width) - 1;
 
     let count = 0;
 
