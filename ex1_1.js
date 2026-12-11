@@ -34,6 +34,7 @@ export async function reader(fileName) {
             }
            
         }
+        await file.close();
         return arr;
     })();
     

@@ -48,5 +48,6 @@ export async function reader(fileName) {
     const fullPath = path.join(import.meta.dirname, fileName);
     const file = await open(fullPath);
     const data = await file.readFile({encoding:'utf8'});
+    await file.close();
     return data.trim();
 }
