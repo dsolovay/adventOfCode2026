@@ -3,6 +3,7 @@ import {runFull as runFull2 } from './ex1_2.js';
 import { doSteps, reader as reader_2_1 } from './ex2_1.js';
 import { doRearrangedTrip } from './ex2_2.js';
 import { countSquares, readMapString } from './ex3_1.js';
+import { getRotatedSquareCount } from './ex3_2.js';
 
 
 await (async () => {
@@ -30,7 +31,10 @@ await (async () => {
 await (async () => {
   console.log('Exercise 3.1:');
   const data = await reader_2_1("./data/ex3_1_data.txt");
-  console.log(countSquares(readMapString(data)));
+  const map = readMapString(data);
+  console.log(countSquares(map));
+  console.log('Exercise 3.2:');
+  console.log(getRotatedSquareCount(map));
 
 })();
 //import {run}Full} from ''./ex1_1.js'
