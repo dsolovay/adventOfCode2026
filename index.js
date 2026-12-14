@@ -4,7 +4,8 @@ import { doSteps, reader as reader_2_1 } from './ex2_1.js';
 import { doRearrangedTrip } from './ex2_2.js';
 import { countSquares, readMapString } from './ex3_1.js';
 import { getRotatedSquareCount } from './ex3_2.js';
-import { doList } from './ex4_1.js'
+import { doList, getInstructionCount } from './ex4_1.js'
+import { removeNewLines } from './ex4_2.js';
 
 
 await (async () => {
@@ -44,6 +45,9 @@ await (async () => {
   const data = await reader_2_1("./data/ex4_1_data.txt");
   
   console.log(doList(data));
+
+  console.log('Exercise 4.2:');
+  console.log(getInstructionCount(removeNewLines(data)));
 
 })();
 //import {run}Full} from ''./ex1_1.js'
