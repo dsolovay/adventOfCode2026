@@ -44,3 +44,39 @@ export function doKey(key, value) {
     }
     return value;
 }
+
+export function getCombinations(input) {
+     
+
+    // save 1s. Then take all previous, and for each, add all items.
+    // Repeat until length hit
+    // iterate though lengths
+    // iterate throug items (nested to length depth)
+    let outer = [];
+    
+    // Add singles
+    for (let i = 0; i<input.length; i++) {
+        outer.push([input[i]]);
+    }
+
+    
+
+    // Add doubles
+    for (let i = 0; i<input.length; i++) {
+        for (let j = 0; j<input.length; j++) {
+            outer.push([input[i], input[j]]);
+        }
+    }
+
+    // Add triples
+    for (let i = 0; i<input.length; i++) {
+        for (let j = 0; j<input.length; j++) {
+            for (let k = 0; k<input.length; k++) {
+                outer.push([input[i], input[j], input[k]]);
+            }
+        }
+    }
+    return outer;
+}
+
+// do all combinations tomorrw.

@@ -1,5 +1,5 @@
-import { expect } from 'vitest';
-import { getKeys, doKey } from '../ex5_1.js'
+import { describe, expect } from 'vitest';
+import { getKeys, doKey, getCombinations } from '../ex5_1.js'
 // getKey
 // getKeys
 // doKey
@@ -77,3 +77,27 @@ describe("doKey", () => {
                 doKey("[bksp]", doKey("[bksp]", 26)))).toBe(0);
         })
 })
+
+describe("getCombinations", () => {
+    let keys = ["[1]", "[2]", "[3]"];
+    let combiations = getCombinations(keys);
+    console.log("combinations", combiations)
+    it("returns all singles", () => {
+        expect(combiations).toContainEqual(["[1]"]);
+        expect(combiations).toContainEqual(["[2]"]);
+        expect(combiations).toContainEqual(["[3]"]);
+
+    });
+
+    it("returns 2 count arrays", () => {
+        expect(combiations).toContainEqual(["[1]", "[1]"]);
+        expect(combiations).toContainEqual(["[2]", "[1]"]);        
+        expect(combiations).toContainEqual(["[1]", "[2]"]);
+    })
+
+    it("returns 3 count arrays", () => {
+        expect(combiations).toContainEqual(["[1]", "[1]", "[1]"]);
+        expect(combiations).toContainEqual(["[2]", "[1]", "[3]"]);        
+        expect(combiations).toContainEqual(["[1]", "[2]", "[1]"]);
+    })
+});
