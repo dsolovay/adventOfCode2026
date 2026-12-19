@@ -6,6 +6,7 @@ import { countSquares, readMapString } from './ex3_1.js';
 import { getRotatedSquareCount } from './ex3_2.js';
 import { doList, getInstructionCount } from './ex4_1.js'
 import { removeNewLines } from './ex4_2.js';
+import { getKeySetTotal } from './ex5_1.js';
 
 
 await (async () => {
@@ -50,7 +51,14 @@ await (async () => {
   console.log(getInstructionCount(removeNewLines(data)));
 
 })();
-//import {run}Full} from ''./ex1_1.js'
 
+await (async () => {
+  console.log('Exercise 5.1:');
+  const data = await reader_2_1("./data/ex5_1_data.txt");
+  
+  console.log(getKeySetTotal(data));
 
- // wait runFull("./data/ex1_1_actual.js");
+  console.log('Exercise 4.2: To do');
+   
+
+})(); 

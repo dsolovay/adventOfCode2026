@@ -1,10 +1,7 @@
 import { describe, expect } from 'vitest';
-import { getKeys, doKey, getCombinations } from '../ex5_1.js'
-// getKey
-// getKeys
-// doKey
-// getCombinations
-// getResult
+import { getKeys, 
+    doKey, getCombinations, doCombination, getKeySetTotal } from '../ex5_1.js'
+
 
 
 
@@ -101,3 +98,15 @@ describe("getCombinations", () => {
         expect(combiations).toContainEqual(["[1]", "[2]", "[1]"]);
     })
 });
+
+describe("doCombination", () => {
+    it("[1] [2] [*3] -> 36", () => {
+        expect(doCombination(["[1]", "[2]", "[*3]"])).toBe(36);
+    })
+})
+
+describe("getKeySetTotal", () => {
+    it("[9] [*9] [/2] [1->9] [oct] [bksp] -> 4268", () => {
+        expect(getKeySetTotal("[9] [*9] [/2] [1->9] [oct] [bksp]")).toBe(4268);
+    });
+})

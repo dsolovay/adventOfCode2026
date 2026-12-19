@@ -6,11 +6,8 @@ export function doKey(key, value) {
     let keyPattern = /^\[(\D?)(\d+)\]$/
     let replacePattern = /^\[(\d+)->(\d+)\]$/
     let keyMatch = keyPattern.exec(key);
-    console.log(keyMatch);
     if (keyMatch) {
         let keyValue = keyMatch[2]
-        console.log("keyValue", keyValue);
-        console.log("keyMatch[1]", keyMatch[1]);
         switch (keyMatch[1]) {
             case "":
                 if (value === 0) {
@@ -79,4 +76,26 @@ export function getCombinations(input) {
     return outer;
 }
 
-// do all combinations tomorrw.
+export function doCombination(input) {
+    let key;
+    let value = 0;
+    while (key = input.shift()) {
+        value = doKey(key, value);
+    }
+    return value;
+}
+
+export function getKeySetTotal(input) {
+    let keys = getKeys(input);
+    let set = new Set();
+    let combinations = getCombinations(keys);
+    for (let c of combinations) {
+        let s = doCombination(c);
+        set.add(s);
+    }
+    let total = 0;
+    for (let m of set.keys()) {
+        total += m;
+    }
+    return total;
+}
