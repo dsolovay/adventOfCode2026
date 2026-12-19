@@ -43,20 +43,13 @@ export function doKey(key, value) {
 }
 
 export function getCombinations(input) {
-     
 
-    // save 1s. Then take all previous, and for each, add all items.
-    // Repeat until length hit
-    // iterate though lengths
-    // iterate throug items (nested to length depth)
     let outer = [];
     
     // Add singles
     for (let i = 0; i<input.length; i++) {
         outer.push([input[i]]);
     }
-
-    
 
     // Add doubles
     for (let i = 0; i<input.length; i++) {
