@@ -1,47 +1,8 @@
-import { getAllCombinations } from "../ex5_2"
+import { describe, expect } from "vitest";
+import { getKeys } from "../ex5_1";
+import { doNumber, doSet } from "../ex5_2"
 
-describe("getAllCombinations", () => {
 
-    let keys = ["[1]", "[2]", "[3]", "[4]"];
-    let combinations = getAllCombinations(keys);
-   // console.log("combinations", combiations)
-
-    it("returns all singles", () => {
-        expect(combinations).toContainEqual(["[1]"]);
-        expect(combinations).toContainEqual(["[2]"]);
-        expect(combinations).toContainEqual(["[3]"]);
-
-    });
-    console.log(combinations);
-
-    it("returns 2 count arrays", () => {
-        expect(combinations).toContainEqual(["[1]", "[1]"]);
-        expect(combinations).toContainEqual(["[2]", "[1]"]);        
-        expect(combinations).toContainEqual(["[1]", "[2]"]);
-    })
-
-    it("returns 3 count arrays", () => {
-        expect(combinations).toContainEqual(["[1]", "[1]", "[1]"]);
-        expect(combinations).toContainEqual(["[2]", "[1]", "[3]"]);
-        expect(combinations).toContainEqual(["[1]", "[2]", "[1]"]);
-    })
-
-    it("returns 4 count arrays", () => {
-        expect(combinations).toContainEqual(["[1]", "[1]", "[1]", "[1]"]);
-        expect(combinations).toContainEqual(["[2]", "[1]", "[3]", "[4]"]);
-        expect(combinations).toContainEqual(["[1]", "[2]", "[1]", "[3]"]);
-    })
-
-    it("max length is 4", ()=> {
-        let maxLength = 0;
-        for (let e = 0; e < combinations.length; e++) {
-            if (combinations[e].length > maxLength) {
-                maxLength = combinations[e].length;
-            }
-        }
-        expect(maxLength).toBe(4);
-    } )
-})
 
 // Rereading, combinations are not bounded. We need to bound
 // using 4 digit limit.
@@ -76,4 +37,42 @@ At end, sum dead numbers.
 
 The key is to track numbers, not button strokes. 
 When every found number + every available button his a known result we are done.
+
+
+Next: Devide this algorithim up into testable methods.
 */
+
+// To do:
+// doNumber(number, keys, limit) => (results)
+
+describe("doNumber", () => {
+    it("(number:500, keys: ['[1]','[*2]','[*100]'], limt: 9999)=>[5001,1000,500]", () =>{
+        let keys = ['[1]','[*2]','[*100]'];
+        let result = doNumber(500, keys, 9999);
+        expect(result.length).toBe(keys.length);
+        expect(result[0]).toBe(5001);
+        expect(result[1]).toBe(1000);
+        expect(result[2]).toBe(500);
+    });
+});
+
+describe("doSet", () => {
+    it("(keys:['[8]','[9]'], limit: 100) => 8+9+88+89+98+99 = 391)", () => {
+        let limit = 100;
+        expect(doSet("[8] [9]", limit)).toBe(391);
+    }
+    );
+
+    it("(keys:[[9] [*9] [/2] [1->9] [oct] [bksp]], limit: 9999) => 35332647)", () => {
+        let keyString = "[9] [*9] [/2] [1->9] [oct] [bksp]";
+
+        let keys = getKeys(keyString);
+        let limit = 9999;
+        expect(doSet(keyString, limit)).toBe(35332647);
+    }
+    );
+// doSet(keys, limit):
+//  Start at 0.
+//    Track set of all results, all process numbers
+//    When results includes all processed, sum results and return.
+});
