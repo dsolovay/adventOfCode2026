@@ -17,8 +17,8 @@ export function doSet(keyString, limit) {
     while (found.difference(done).size) {
         let n = found.difference(done).values().next().value;
         let results = doNumber(n, keys, limit);
-        for (let i=0; i < results.length; i++) {
-            found.add(results[i]);
+        for (let i of results) {
+            found.add(i);
         }
         done.add(n);
     }
