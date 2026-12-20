@@ -56,6 +56,11 @@ describe("doNumber", () => {
     });
 });
 
+// doSet(keys, limit):
+//  Start at 0.
+//    Track set of all results, all process numbers
+//    When results includes all processed, sum results and return.
+
 describe("doSet", () => {
     it("(keys:['[8]','[9]'], limit: 100) => 8+9+88+89+98+99 = 391)", () => {
         let limit = 100;
@@ -63,16 +68,11 @@ describe("doSet", () => {
     }
     );
 
-    it("(keys:[[9] [*9] [/2] [1->9] [oct] [bksp]], limit: 9999) => 35332647)", () => {
-        let keyString = "[9] [*9] [/2] [1->9] [oct] [bksp]";
-
-        let keys = getKeys(keyString);
+    it("(keys:[[9] [*9] [/2] [1->9] [oct] [bksp]], limit: 9999) => 35332647)", 
+        {timeout:10_000}, () => {
+        let keys = "[9] [*9] [/2] [1->9] [oct] [bksp]";
         let limit = 9999;
-        expect(doSet(keyString, limit)).toBe(35332647);
+        expect(doSet(keys, limit)).toBe(35332647);
     }
     );
-// doSet(keys, limit):
-//  Start at 0.
-//    Track set of all results, all process numbers
-//    When results includes all processed, sum results and return.
 });

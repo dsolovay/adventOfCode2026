@@ -7,6 +7,7 @@ import { getRotatedSquareCount } from './ex3_2.js';
 import { doList, getInstructionCount } from './ex4_1.js'
 import { removeNewLines } from './ex4_2.js';
 import { getKeySetTotal } from './ex5_1.js';
+import { doSet } from './ex5_2.js';
 
 
 await (async () => {
@@ -58,7 +59,9 @@ await (async () => {
   
   console.log(getKeySetTotal(data));
 
-  console.log('Exercise 4.2: To do');
+  console.log('Exercise 5.2:');
+
+  console.log(doSet(data, 9999));
    
 
 })(); 

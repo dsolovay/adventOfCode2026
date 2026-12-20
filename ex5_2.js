@@ -1,4 +1,4 @@
-import { doKey, getKeys } from "./ex5_1";
+import { doKey, getKeys } from "./ex5_1.js";
 
 export function doNumber(number, keys, limit) {
     let result = [];
@@ -14,10 +14,7 @@ export function doSet(keyString, limit) {
     let found = new Set();
     let done = new Set();
     found.add(0);
-    while (true) {
-        if (found.difference(done).size === 0) {
-            break;
-        }
+    while (found.difference(done).size) {
         let n = found.difference(done).values().next().value;
         let results = doNumber(n, keys, limit);
         for (let i=0; i < results.length; i++) {
