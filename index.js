@@ -8,20 +8,25 @@ import { doList, getInstructionCount } from './ex4_1.js'
 import { removeNewLines } from './ex4_2.js';
 import { getKeySetTotal } from './ex5_1.js';
 import { doSet } from './ex5_2.js';
+import { getCenter } from './ex6_1.js';
 
+let jump = process.argv[2];
 
 await (async () => {
+  if (jump && jump != '1') return;
     console.log('Exercise 1.1:');
     console.log(await runFull("./data/ex1_1_actual.txt"));
 })();
 
 
 await (async () => {
+    if (jump && jump != '1') return;
     console.log('Exercise 1.2:');
     console.log(await runFull2("./data/ex1_1_actual.txt"));
 })();
 
 await (async () => {
+  if (jump && jump != '2') return;
   console.log('Exercise 2.1:');
   const data = await reader_2_1("./data/ex2_1_data.txt");
   let pos = doSteps(data);
@@ -33,6 +38,7 @@ await (async () => {
 })();
 
 await (async () => {
+  if (jump && jump != '3') return;
   console.log('Exercise 3.1:');
   const data = await reader_2_1("./data/ex3_1_data.txt");
   const map = readMapString(data);
@@ -43,6 +49,7 @@ await (async () => {
 })();
 
 await (async () => {
+  if (jump && jump != '4') return;
   console.log('Exercise 4.1:');
   const data = await reader_2_1("./data/ex4_1_data.txt");
   
@@ -54,14 +61,17 @@ await (async () => {
 })();
 
 await (async () => {
+  if (jump && jump != '5') return;
   console.log('Exercise 5.1:');
   const data = await reader_2_1("./data/ex5_1_data.txt");
-  
   console.log(getKeySetTotal(data));
-
   console.log('Exercise 5.2:');
-
   console.log(doSet(data, 9999));
-   
+})(); 
 
+await (async () => {
+  if (jump && jump != '6') return;
+  console.log('Exercise 6.1:');
+  const data = await reader_2_1("./data/ex6_1_data.txt");
+  console.log(getCenter(data)); 
 })(); 
