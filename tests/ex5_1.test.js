@@ -78,7 +78,6 @@ describe("doKey", () => {
 describe("getCombinations", () => {
     let keys = ["[1]", "[2]", "[3]"];
     let combiations = getCombinations(keys);
-    console.log("combinations", combiations)
     it("returns all singles", () => {
         expect(combiations).toContainEqual(["[1]"]);
         expect(combiations).toContainEqual(["[2]"]);

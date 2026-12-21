@@ -57,7 +57,6 @@ export function getCenter(data) {
             used.add(newPoint);
         }
     }
-    console.log(square);
     let mid = Math.floor(side/2);
     return square[mid][mid];
 }
