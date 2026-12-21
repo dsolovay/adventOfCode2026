@@ -54,31 +54,34 @@ export function getCenter(data) {
         }
     }
     // top row
-    for (let i = 1; i < side; i++) {
-        let isGood = i === side - 1 ? isCorner : isEdge;
-        let newValue = map.keys().find(x => isGood(map, x) && map.get(last).has(x) && !used.has(x));
-        console.log("newValue", newValue);
-        square[0][i] = newValue;
-        last = newValue;
-        used.add(newValue);
-    }
+    // for (let i = 1; i < side; i++) {
+    //     let isGood = i === side - 1 ? isCorner : isEdge;
+    //     let newValue = map.keys().find(x => isGood(map, x) && map.get(last).has(x) && !used.has(x));
+    //     console.log("newValue", newValue);
+    //     square[0][i] = newValue;
+    //     last = newValue;
+    //     used.add(newValue);
+    // }
     // remaining
-    for (let row = 1; row < side; row++) {
+    for (let row = 0; row < side; row++) {
         for (let col = 0; col < side; col++) {
-            if (col === 0) {
+            if (col === 0 && row === 0) {
+                last = undefined;
+            } 
+            else if (col === 0) {
                 last = square[row-1][0];
             }
             else {
                 last = square[row][col-1];
             }
             let isGood = 
-                row < side -1 ? 
-                (col === 0 || col === side - 1? isEdge : (map, point) => !isEdge(map,point) && !isCorner(map,point)) :
-                (col === 0 || col === side - 1? isCorner : isEdge);
+                row === 0 || row === side -1 ? 
+                (col === 0 || col === side - 1? isCorner : isEdge):
+                (col === 0 || col === side - 1? isEdge : (map, point) => !isEdge(map,point) && !isCorner(map,point));
                 
             let newPoint = map.keys().find(x => isGood(map,  x) &&
-                 map.get(x).has(last) && 
-                 (col === 0 || map.get(x).has(square[row-1][col])) &&
+                 (last === undefined || map.get(x).has(last)) && 
+                 (row === 0  || map.get(x).has(square[row-1][col])) &&
                  !used.has(x));
             square[row][col] = newPoint;
             used.add(newPoint);
