@@ -39,49 +39,19 @@ export function getCenter(data) {
         square[i] = new Array(side);
     }
 
-    let key;
-    let last;
     let used = new Set();
-    // top left
-    for (key of map.keys()) {
-        if (isCorner(map, key)) {
-            square[0][0] = key;
-            last = key;
-            used.add(key);
-           // square[0][1] = map.get(key).values().next().value;
-            
-            break;
-        }
-    }
-    // top row
-    // for (let i = 1; i < side; i++) {
-    //     let isGood = i === side - 1 ? isCorner : isEdge;
-    //     let newValue = map.keys().find(x => isGood(map, x) && map.get(last).has(x) && !used.has(x));
-    //     console.log("newValue", newValue);
-    //     square[0][i] = newValue;
-    //     last = newValue;
-    //     used.add(newValue);
-    // }
-    // remaining
+
     for (let row = 0; row < side; row++) {
         for (let col = 0; col < side; col++) {
-            if (col === 0 && row === 0) {
-                last = undefined;
-            } 
-            else if (col === 0) {
-                last = square[row-1][0];
-            }
-            else {
-                last = square[row][col-1];
-            }
+            
             let isGood = 
                 row === 0 || row === side -1 ? 
                 (col === 0 || col === side - 1? isCorner : isEdge):
                 (col === 0 || col === side - 1? isEdge : (map, point) => !isEdge(map,point) && !isCorner(map,point));
                 
             let newPoint = map.keys().find(x => isGood(map,  x) &&
-                 (last === undefined || map.get(x).has(last)) && 
-                 (row === 0  || map.get(x).has(square[row-1][col])) &&
+                 (col === 0 || map.get(x).has(square[row][col-1])) && 
+                 (row === 0 || map.get(x).has(square[row-1][col])) &&
                  !used.has(x));
             square[row][col] = newPoint;
             used.add(newPoint);
