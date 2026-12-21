@@ -11,6 +11,9 @@ import { doSet } from './ex5_2.js';
 import { getCenter } from './ex6_1.js';
 
 let jump = process.argv[2];
+if (jump && !parseInt(jump)) {
+  console.log("format: npm start [int]")
+}
 
 await (async () => {
   if (jump && jump != '1') return;
